@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Records | SecureCare</title>
+  <link rel="stylesheet" href="css/patients.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">✚</div>
+      <h2>SecureCare</h2>
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <a href="welcome.html" class="nav-link">Overview</a>
+    <a href="patients.html" class="nav-link active">Patient Records</a>
+    <a href="triage.html" class="nav-link">AI Clinical Triage</a>
+    <a href="security.html" class="nav-link">Security & Access</a>
+
+    <div class="sidebar-bottom">
+      <p>Secure Session</p>
+      <span>Zero-Trust Protected</span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Patient Records</h1>
+        <p>Access and review electronic health records</p>
+      </div>
+      <div class="profile">
+        <span>Dr. Staff</span>
+        <div class="avatar">DS</div>
+      </div>
+    </header>
+
+    <section class="search-section">
+      <h2>Find a Patient</h2>
+      <p>Search patient records using their unique Patient ID.</p>
+
+      <div class="search-box">
+        <input type="text" id="patientId"
+               placeholder="Enter Patient ID (e.g. P-1001)">
+        <button onclick="searchPatient()">Search Patient</button>
+      </div>
+    </section>
+
+    <div id="patientDetails" class="patient-details">
+
+      <section class="patient-card">
+        <div class="section-heading">
+          <h2>Patient Information</h2>
+          <span class="status">Active Record</span>
+        </div>
+
+        <div class="patient-info">
+          <div>
+            <label>Patient Name</label>
+            <h3 id="name">John Smith</h3>
+          </div>
+          <div>
+            <label>Patient ID</label>
+            <h3 id="id">P-1001</h3>
+          </div>
+          <div>
+            <label>Age</label>
+            <h3 id="age">45 Years</h3>
+          </div>
+          <div>
+            <label>Gender</label>
+            <h3 id="gender">Male</h3>
+          </div>
+          <div>
+            <label>Blood Group</label>
+            <h3 id="blood">O+</h3>
+          </div>
+          <div>
+            <label>Department</label>
+            <h3 id="department">Emergency</h3>
+          </div>
+        </div>
+      </section>
+
+      <section class="patient-card">
+        <h2>Medical History</h2>
+        <div class="history-list">
+          <div>
+            <span>Hypertension</span>
+            <small>Previously diagnosed</small>
+          </div>
+          <div>
+            <span>Type 2 Diabetes</span>
+            <small>Under medical observation</small>
+          </div>
+          <div>
+            <span>Previous Surgery</span>
+            <small>None recorded</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="patient-card">
+        <h2>Current Vital Signs</h2>
+
+        <div class="vitals-grid">
+          <div class="vital">
+            <label>Heart Rate</label>
+            <h3>88 <small>bpm</small></h3>
+          </div>
+          <div class="vital">
+            <label>Temperature</label>
+            <h3>37.2 <small>°C</small></h3>
+          </div>
+          <div class="vital">
+            <label>SpO₂</label>
+            <h3>98 <small>%</small></h3>
+          </div>
+          <div class="vital">
+            <label>Blood Pressure</label>
+            <h3>130/85 <small>mmHg</small></h3>
+          </div>
+          <div class="vital">
+            <label>Respiratory Rate</label>
+            <h3>18 <small>/min</small></h3>
+          </div>
+        </div>
+      </section>
+
+      <div class="action-area">
+        <button onclick="window.location.href='triage.html'">
+          Proceed to AI Triage →
+        </button>
+      </div>
+
+    </div>
+
+    <footer>
+      SecureCare © 2026 | Electronic Health Record System
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  function searchPatient() {
+    const id = document.getElementById("patientId").value.trim();
+
+    if (id === "") {
+      alert("Please enter a Patient ID.");
+      return;
+    }
+
+    if (id.toUpperCase() === "P-1001") {
+      document.getElementById("patientDetails").style.display = "block";
+    } else {
+      document.getElementById("patientDetails").style.display = "none";
+      alert("No patient record found!");
+    }
+  }
+</script>
+
+</body>
+</html>
