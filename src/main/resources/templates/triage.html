@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Clinical Triage | SecureCare</title>
+    <link rel="stylesheet" href="/css/triage.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <h2>SecureCare</h2>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+        <a href="/welcome" class="nav-link">Overview</a>
+        <a href="/patients" class="nav-link">Patient Records</a>
+        <a href="/triage" class="nav-link active">AI Clinical Triage</a>
+        <a href="/security" class="nav-link">Security & Access</a>
+
+        <div class="sidebar-bottom">
+            <p>Secure Session</p>
+            <span>Zero-Trust Protected</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>AI Clinical Triage</h1>
+                <p>Assess patient criticality using clinical information</p>
+            </div>
+            <div class="profile">
+                <span>Dr. Staff</span>
+                <div class="avatar">DS</div>
+            </div>
+        </header>
+
+        <section class="intro-card">
+            <div>
+                <h2>Clinical Risk Assessment</h2>
+                <p>Enter patient information and vital signs to generate a triage assessment.</p>
+            </div>
+            <div class="ai-label">✦ AI Assisted</div>
+        </section>
+
+        <form id="triageForm">
+
+            <section class="form-card">
+                <h2>1. Patient Information</h2>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Patient ID</label>
+                        <input type="text" id="patientId" placeholder="e.g. P-1001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="age" min="18" max="120" placeholder="Patient age" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chief Complaint</label>
+                        <input type="text" id="complaint" placeholder="Describe patient's main complaint" required>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <h2>2. Vital Signs</h2>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Temperature (°C)</label>
+                        <input type="number" id="temperature" step="0.1" placeholder="e.g. 37.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Heart Rate (bpm)</label>
+                        <input type="number" id="heartrate" placeholder="e.g. 80" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Respiratory Rate (/min)</label>
+                        <input type="number" id="resprate" placeholder="e.g. 18" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>SpO₂ (%)</label>
+                        <input type="number" id="spo2" placeholder="e.g. 98" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Systolic BP (mmHg)</label>
+                        <input type="number" id="sbp" placeholder="e.g. 120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Diastolic BP (mmHg)</label>
+                        <input type="number" id="dbp" placeholder="e.g. 80" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pain Score (0-10)</label>
+                        <input type="number" id="pain" min="0" max="10" placeholder="e.g. 5">
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <h2>3. Medical History</h2>
+
+                <div class="condition-grid">
+                    <label><input type="checkbox" id="ckd"> Chronic Kidney Disease</label>
+                    <label><input type="checkbox" id="hypertension"> Hypertension</label>
+                    <label><input type="checkbox" id="diabetes"> Diabetes</label>
+                    <label><input type="checkbox" id="heartDisease"> Heart Disease</label>
+                    <label><input type="checkbox" id="stroke"> Previous Stroke</label>
+                </div>
+            </section>
+
+            <div class="submit-area">
+                <button type="submit">Generate Triage Assessment →</button>
+            </div>
+
+        </form>
+
+        <section id="result" class="result-card">
+            <h2>AI Triage Result</h2>
+            <p id="resultMessage">Assessment result will appear here.</p>
+            <div id="resultLevel"></div>
+            <p class="demo-note">
+                Demo interface only. This result is not generated by a trained clinical AI model.
+            </p>
+        </section>
+
+        <footer>
+            SecureCare © 2026 | AI-Assisted Clinical Triage
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    document.getElementById("triageForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const result = document.getElementById("result");
+        const level = document.getElementById("resultLevel");
+
+        // Temporary demonstration logic only
+        const spo2 = Number(document.getElementById("spo2").value);
+        const heartRate = Number(document.getElementById("heartrate").value);
+
+        let category = "Moderate";
+
+        if (spo2 < 90 || heartRate > 130 || heartRate < 40) {
+            category = "Critical";
+        } else if (spo2 >= 95 && heartRate >= 60 && heartRate <= 100) {
+            category = "Low";
+        }
+
+        result.style.display = "block";
+        document.getElementById("resultMessage").textContent =
+            "Demo assessment completed for Patient " +
+            document.getElementById("patientId").value;
+
+        level.textContent = category;
+        level.className = "result-level " + category.toLowerCase();
+
+        result.scrollIntoView({ behavior: "smooth" });
+    });
+</script>
+
+</body>
+</html>

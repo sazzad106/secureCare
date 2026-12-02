@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security & Access | SecureCare</title>
+  <link rel="stylesheet" href="/css/security.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">✚</div>
+      <h2>SecureCare</h2>
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+    <a href="/welcome" class="nav-link">Overview</a>
+    <a href="/patients" class="nav-link">Patient Records</a>
+    <a href="/triage" class="nav-link">AI Clinical Triage</a>
+    <a href="/security" class="nav-link active">Security & Access</a>
+
+    <div class="sidebar-bottom">
+      <p>Secure Session</p>
+      <span>Zero-Trust Protected</span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Security & Access</h1>
+        <p>Monitor identity verification and access activities</p>
+      </div>
+
+      <div class="profile">
+        <span>Dr. Staff</span>
+        <div class="avatar">DS</div>
+      </div>
+    </header>
+
+    <!-- Security Overview -->
+    <section class="security-banner">
+      <div>
+        <h2>Zero-Trust Security Overview</h2>
+        <p>Every access request requires identity and authorization verification.</p>
+      </div>
+      <div class="security-status">
+        <span class="status-dot"></span>
+        Demo Environment
+      </div>
+    </section>
+
+    <!-- Verification Cards -->
+    <section class="section">
+      <h2>Access Verification</h2>
+
+      <div class="verification-grid">
+
+        <div class="verification-card">
+          <div class="card-icon">👤</div>
+          <div>
+            <h3>Identity Verification</h3>
+            <p>Authorized User Identity</p>
+            <span class="verified">Verified (Demo)</span>
+          </div>
+        </div>
+
+        <div class="verification-card">
+          <div class="card-icon">💻</div>
+          <div>
+            <h3>Device Verification</h3>
+            <p>Registered Device Status</p>
+            <span class="verified">Trusted (Demo)</span>
+          </div>
+        </div>
+
+        <div class="verification-card">
+          <div class="card-icon">🔐</div>
+          <div>
+            <h3>Multi-Factor Authentication</h3>
+            <p>Additional Authentication Layer</p>
+            <span class="pending">Demo Only</span>
+          </div>
+        </div>
+
+        <div class="verification-card">
+          <div class="card-icon">🛡️</div>
+          <div>
+            <h3>Access Authorization</h3>
+            <p>Role-Based Access Permission</p>
+            <span class="verified">Allowed (Demo)</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Access Policy -->
+    <section class="section policy-card">
+      <h2>Access Control Policy</h2>
+      <p class="section-description">
+        Access permissions are determined by the user's assigned role.
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+          <tr>
+            <th>User Role</th>
+            <th>Patient Records</th>
+            <th>AI Triage</th>
+            <th>Security Logs</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <tr>
+            <td>Doctor</td>
+            <td><span class="allowed">Allowed</span></td>
+            <td><span class="allowed">Allowed</span></td>
+            <td><span class="restricted">Restricted</span></td>
+          </tr>
+
+          <tr>
+            <td>Nurse</td>
+            <td><span class="allowed">Allowed</span></td>
+            <td><span class="allowed">Allowed</span></td>
+            <td><span class="restricted">Restricted</span></td>
+          </tr>
+
+          <tr>
+            <td>Hospital Staff</td>
+            <td><span class="restricted">Restricted</span></td>
+            <td><span class="restricted">Restricted</span></td>
+            <td><span class="restricted">Restricted</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Emergency Access -->
+    <section class="section emergency-card">
+      <div>
+        <h2>Emergency Break-Glass Access</h2>
+        <p>
+          Temporary emergency access may be requested when normal
+          authorization is insufficient during critical situations.
+        </p>
+      </div>
+
+      <button onclick="requestEmergencyAccess()">
+        Request Emergency Access
+      </button>
+
+      <p id="emergencyMessage" class="emergency-message"></p>
+    </section>
+
+    <!-- Audit Logs -->
+    <section class="section audit-card">
+      <div class="audit-heading">
+        <div>
+          <h2>Security Audit Logs</h2>
+          <p class="section-description">
+            Recent access and security activities
+          </p>
+        </div>
+
+        <span class="log-count">3 Demo Events</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+          <tr>
+            <th>Activity</th>
+            <th>User</th>
+            <th>Event</th>
+            <th>Status</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          <tr>
+            <td>Login Attempt</td>
+            <td>Dr. Staff</td>
+            <td>Identity Verification</td>
+            <td><span class="allowed">Success</span></td>
+          </tr>
+
+          <tr>
+            <td>Patient Record Access</td>
+            <td>Dr. Staff</td>
+            <td>EHR Access</td>
+            <td><span class="allowed">Granted</span></td>
+          </tr>
+
+          <tr>
+            <td>Device Verification</td>
+            <td>Dr. Staff</td>
+            <td>Device Trust Check</td>
+            <td><span class="allowed">Success</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      SecureCare © 2026 | Zero-Trust Security Framework
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  function requestEmergencyAccess() {
+    const confirmed = confirm(
+            "Are you sure you want to request emergency access?"
+    );
+
+    const message = document.getElementById("emergencyMessage");
+
+    if (confirmed) {
+      message.textContent =
+              "Demo request submitted. Actual emergency authorization is not implemented.";
+    } else {
+      message.textContent = "Emergency access request cancelled.";
+    }
+  }
+</script>
+
+</body>
+</html>

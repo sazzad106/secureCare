@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | SecureCare</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+
+<div class="register-container">
+
+    <div class="register-left">
+
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <span>SecureCare</span>
+        </div>
+
+        <div class="register-intro">
+            <p class="tagline">JOIN THE SECURECARE NETWORK</p>
+
+            <h1>Better Care<br>
+                Starts <span>Together.</span>
+            </h1>
+
+            <p>
+                Join our secure healthcare platform and
+                help deliver smarter emergency care through
+                technology, intelligence and trust.
+            </p>
+
+            <div class="register-feature">
+                <span>✓</span>
+                Secure Healthcare Access
+            </div>
+
+            <div class="register-feature">
+                <span>✓</span>
+                Smart Patient Management
+            </div>
+
+            <div class="register-feature">
+                <span>✓</span>
+                AI-Assisted Clinical Support
+            </div>
+        </div>
+
+        <div class="left-footer">
+            © 2026 SecureCare. All rights reserved.
+        </div>
+
+    </div>
+
+
+    <div class="register-right">
+
+        <div class="register-box">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">✚</div>
+                <span>SecureCare</span>
+            </div>
+
+            <div class="register-heading">
+                <p class="small-heading">STAFF REGISTRATION</p>
+                <h2>Create Your Account</h2>
+                <p>Register using your official hospital information.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="input-row">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hospitalId">Hospital ID</label>
+                        <input type="text" id="hospitalId"
+                               placeholder="e.g. HSP-1024" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Hospital Email Address</label>
+                    <input type="email" id="registerEmail"
+                           placeholder="name@hospital.com" required>
+                </div>
+
+                <div class="input-row">
+
+                    <div class="form-group">
+                        <label for="role">Professional Role</label>
+                        <select id="role" required>
+                            <option value="">Select your role</option>
+                            <option value="Doctor">Doctor</option>
+                            <option value="Nurse">Nurse</option>
+                            <option value="Hospital Staff">Hospital Staff</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select department</option>
+                            <option>Emergency</option>
+                            <option>Cardiology</option>
+                            <option>Neurology</option>
+                            <option>General Medicine</option>
+                            <option>ICU</option>
+                            <option>Administration</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="input-row">
+
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword"
+                               placeholder="Create password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword"
+                               placeholder="Confirm password" required>
+                    </div>
+
+                </div>
+
+                <label class="policy-checkbox">
+                    <input type="checkbox" id="policy" required>
+                    <span>
+                        I agree to the security policy and authorized
+                        access requirements.
+                    </span>
+                </label>
+
+                <button type="submit" class="register-button">
+                    Create Account <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="register-login">
+                Already have an account?
+                <a href="/">Sign In</a>
+            </div>
+
+            <div class="security-note">
+                🔒 Protected by Zero-Trust Security Framework
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/js/register.js"></script>
+
+</body>
+</html>
